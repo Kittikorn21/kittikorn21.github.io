@@ -1,115 +1,664 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HepaMap — Questionário anônimo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>patchbay - One Local Endpoint for Every AI Model You Have</title>
+<meta name="description" content="patchbay gives your computer one simple local address for every AI model you use. OpenAI- and Anthropic-compatible proxy with a menu-bar app for ChatGPT/Codex, Claude Pro/Max, Grok, OpenRouter and API keys. Easy Windows download.">
+<meta name="keywords" content="ai, anthropic, api-gateway, chatgpt, claude, claude-code, codex, developer-tools, golang, grok, llm, llm-gateway, macos, menubar-app, oauth, openai, openai-compatible, openrouter, proxy, windows">
+<meta name="author" content="patchbay">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Kittikorn21/patchbay">
+<meta property="og:type" content="website">
+<meta property="og:title" content="patchbay - One Local Endpoint for Every AI Model You Have">
+<meta property="og:description" content="One local endpoint for every model you have. OpenAI- and Anthropic-compatible proxy plus a menu-bar app for ChatGPT/Codex, Claude Pro/Max, Grok, OpenRouter and API keys.">
+<meta property="og:url" content="https://github.com/Kittikorn21/patchbay">
+<meta property="og:site_name" content="patchbay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="patchbay - One Local Endpoint for Every AI Model You Have">
+<meta name="twitter:description" content="Stop juggling logins and keys. patchbay puts every AI model behind one simple local address, with a friendly menu-bar app.">
+<meta name="theme-color" content="#4f46e5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "patchbay",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS",
+  "description": "One local endpoint for every model you have. OpenAI- and Anthropic-compatible proxy plus a menu-bar app for ChatGPT/Codex, Claude Pro/Max, Grok, OpenRouter and API keys.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://github.com/Kittikorn21/patchbay"
+}
+</script>
 <style>
-:root{--navy:#0b2540;--teal:#1aa6a6;--gray:#6b7785;--bg:#f2f4f6;--bd:#dde2e7}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#14181d}
-header{background:var(--navy);color:#fff;padding:20px 18px 26px;border-bottom:5px solid var(--teal)}
-header small{color:#7fd6d6;letter-spacing:.15em;font-weight:700;font-size:11px}header h1{margin:6px 0 4px;font-size:22px}header p{margin:0;opacity:.85;font-size:14px}
-main{max-width:560px;margin:-14px auto 30px;padding:0 14px}
-.aviso{background:#fff;border:1px solid var(--bd);border-left:5px solid var(--teal);border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:14px;line-height:1.45}
-.aviso p{margin:0 0 8px}.aviso p:last-child{margin:0}
-.q{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px;margin:0 0 12px}
-.q .t{font-weight:600;font-size:15px;display:block;margin-bottom:10px;color:var(--navy)}
-.q .h{font-size:12px;color:var(--gray);margin:-6px 0 10px}
-input[type=text],select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:8px;font-size:16px;background:#fff}
-.op{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;font-size:15px;cursor:pointer}
-.op input{width:20px;height:20px;accent-color:var(--teal);flex:none}
-.req{color:#c0392b}.hidden{display:none}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-size:17px;font-weight:600}
-button:disabled{opacity:.6}
-.priv{font-size:12px;color:var(--gray);text-align:center;margin:12px 0}
-#fim{display:none;text-align:center;background:#fff;border-radius:12px;padding:30px 18px;border:1px solid var(--bd)}
-#fim h2{color:var(--navy)}.err{color:#c0392b;font-size:14px;margin-top:8px;text-align:center}
-.logos{display:flex;gap:8px;justify-content:center;margin:18px 0 0}.logos img{height:44px;background:#fff;border-radius:6px;padding:3px}
-.blist{border:1px solid var(--bd);border-radius:8px;margin-top:6px;max-height:300px;overflow:auto}.blist:empty{display:none}.bi{padding:11px 12px;border-bottom:1px solid var(--bd);font-size:15px;cursor:pointer}.bi:last-child{border:0;color:var(--gray);font-style:italic}.bi:hover{background:#eef7f7}.bsel{padding:12px;background:#eef7f7;border-radius:8px;font-size:15px}.bsel a{color:var(--teal);margin-left:8px}
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f7fb;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 72px 20px;
+  }
+  .hero {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px 30px 32px 30px;
+    box-shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+    border: 1px solid #e6eaf3;
+    text-align: center;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.25;
+    margin: 0 0 16px 0;
+    color: #141a26;
+    letter-spacing: -0.4px;
+  }
+  h2 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 44px 0 14px 0;
+    color: #141a26;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 19px;
+    margin: 26px 0 8px 0;
+    color: #232a3a;
+  }
+  p {
+    margin: 0 0 16px 0;
+    color: #3b4252;
+  }
+  .lead {
+    font-size: 19px;
+    color: #2c3444;
+    max-width: 660px;
+    margin: 0 auto 26px auto;
+  }
+  .btn {
+    display: inline-block;
+    background: #4f46e5;
+    background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 15px 34px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.4);
+  }
+  .btn-wrap {
+    margin: 24px 0 8px 0;
+    text-align: center;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e6eaf3;
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-top: 28px;
+    box-shadow: 0 6px 18px rgba(20, 30, 60, 0.06);
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 4px 0 20px 52px;
+    margin: 0;
+    color: #3b4252;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #eef0fe;
+    color: #4f46e5;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .steps li strong {
+    color: #141a26;
+  }
+  ul.plain {
+    padding-left: 22px;
+    margin: 0 0 16px 0;
+    color: #3b4252;
+  }
+  ul.plain li {
+    margin-bottom: 9px;
+  }
+  .feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .feature {
+    flex: 1 1 240px;
+    background: #f9fafd;
+    border: 1px solid #e6eaf3;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px 0;
+    font-size: 17px;
+  }
+  .feature p {
+    margin: 0;
+    font-size: 15.5px;
+    color: #4a5265;
+  }
+  .note {
+    background: #eef4ff;
+    border-left: 4px solid #4f46e5;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    color: #2c3444;
+    font-size: 16px;
+  }
+  .footer {
+    margin-top: 52px;
+    text-align: center;
+    color: #7a8296;
+    font-size: 14.5px;
+    border-top: 1px solid #e2e7f2;
+    padding-top: 26px;
+  }
+  .footer a {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a {
+    color: #4f46e5;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 21px; }
+    .hero { padding: 28px 20px 24px 20px; }
+    .card { padding: 22px 20px; }
+    .lead { font-size: 17px; }
+    .btn { display: block; padding: 15px 20px; }
+  }
 </style>
 </head>
 <body>
-<header><small>ARARAQUARA/SP · HEPATITES VIRAIS</small><h1>Questionário anônimo</h1><p>Leva cerca de 2 minutos. Não pedimos nome, CPF, telefone nem e-mail.</p></header>
-<main>
-<div class="aviso">
- <p>O formulário abaixo é destinado apenas à coleta de dados anônimos para o rastreamento de Hepatites Virais.</p>
- <p>O documento não traz um diagnóstico ou tratamento.</p>
- <p><b>Procure sempre a unidade de saúde mais próxima de você caso apresente algum sinal, sintoma ou contato com alguma das situações listadas no formulário.</b></p>
-</div>
-<form id="f" novalidate></form>
-<div id="fim"><h2>Obrigado! ✅</h2><p>Sua resposta foi enviada de forma anônima.</p><p>Se você tem algum sinal, sintoma ou passou por alguma das situações do formulário, <b>procure a unidade de saúde mais próxima</b>. O teste rápido e a vacinação contra as hepatites virais são gratuitos pelo SUS.</p></div>
-<div class="logos"><img src="logos/uniara.gif" alt="Uniara"><img src="logos/enfermagem.png" alt="Enfermagem"></div>
-</main>
-<script>
-// ===================== CONFIGURAÇÃO =====================
-const SUPABASE_URL = "https://rxxjubcwgwgawtbksdwe.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BtexuzUrlWIoOTQyyd2WWA_KIsynmQZ"; // pública: só permite ENVIAR
-// Sintomas na ordem da página de Hepatite B do Ministério da Saúde (gov.br/saude)
-const SINTOMAS = ["Cansaço","Tontura","Enjoo e/ou vômitos","Febre","Dor abdominal","Urina escura e fezes claras","Pele e olhos amarelados"];
-const SNI = ["Sim","Não"];
-// Bairros oficiais de Araraquara (lista dos Correios)
-const BAIRROS = ["1° Distrito Industrial (Albert Geoges Karam)", "2° Distrito Industrial (Domingos Ferrari)", "3° Distrito Industrial (Virgílio Ometto Pavan)", "5º Distrito Industrial", "7º Distrito Industrial (Antonio Zanin)", "8º Distrito Industrial", "10º Distrito Industrial José Cutrale Junior", "Altos do Jaraguá", "Área Rural de Araraquara", "Campos Ville", "Central Park Morada do Sol", "Centro", "Centro Empresarial e Industrial Omar Maksoud", "Chácara Bela Vista do Chibarro", "Chácara Flora Araraquara", "Chácara Velosa", "Chácaras do Trevo", "Cidade Jardim", "Cociza", "Condomínio Buona Vita", "Condomínio Manoela", "Condomínio Parque dos Sabiás", "Condomínio Portal das Tipuanas", "Condomínio Quinta das Tipuanas", "Condomínio Satélite", "Condomínio Vale das Rosas II", "Conjunto Habitacional Victório de Santi", "Doutor Tancredo de Almeida Neves", "Estrela e Kanashiro", "Fonte Luminosa", "Jardim Aclimação", "Jardim Adalberto Frederico de Oliveira Roxo I", "Jardim Adalgisa", "Jardim Águas do Paiol", "Jardim Almeida", "Jardim Altos de Pinheiros I e II", "Jardim Altos de Pinheiros III", "Jardim Altos do Cecap I e II", "Jardim América (Vila Xavier)", "Jardim Ana Adelaide", "Jardim Arangá", "Jardim Araraquara", "Jardim Arco-Íris", "Jardim Ártico", "Jardim Athenas", "Jardim Bandeirantes", "Jardim Biagioni", "Jardim Boa Vista", "Jardim Boa Vista II", "Jardim Boa Vista III", "Jardim Botânico", "Jardim Bounganville", "Jardim Brasil (Vila Xavier)", "Jardim Brasília (Vila Xavier)", "Jardim Califórnia", "Jardim Celiamar", "Jardim Cristo Rei (Vila Xavier)", "Jardim Cruzeiro do Sul I", "Jardim Cruzeiro do Sul I e II", "Jardim Cruzeiro do Sul II", "Jardim das Acácias", "Jardim das Acácias II", "Jardim das Estações (Vila Xavier)", "Jardim das Flores", "Jardim das Gaivotas", "Jardim das Paineiras", "Jardim das Palmeiras", "Jardim das Roseiras", "Jardim Del Rei", "Jardim Diamante", "Jardim do Bosque", "Jardim do Carmo", "Jardim Dom Pedro I", "Jardim Domingos Sávio", "Jardim dos Flamboyants", "Jardim dos Industriários", "Jardim dos Ipês", "Jardim dos Manacás", "Jardim dos Oitis", "Jardim Dumont", "Jardim Eliana", "Jardim Esmeralda", "Jardim Esplanada", "Jardim Estância das Rosas", "Jardim Europa (Vila Xavier)", "Jardim Florença", "Jardim Floridiana (Vila Xavier)", "Jardim Gardênias", "Jardim Guanabara", "Jardim Higienópolis", "Jardim Imperador", "Jardim Imperador II", "Jardim Imperial", "Jardim Indaiá", "Jardim Jacarandá", "Jardim Magnólias", "Jardim Magnólias II", "Jardim Mangiacapra", "Jardim Maracanã", "Jardim Margarida", "Jardim Maria Luiza", "Jardim Maria Luiza II", "Jardim Maria Luiza III", "Jardim Maria Luiza IV", "Jardim Maria Luiza V", "Jardim Marialice", "Jardim Marivan", "Jardim Martinez", "Jardim Morada do Sol (Vila Xavier)", "Jardim Morumbi", "Jardim Nova América", "Jardim Nova Araraquara", "Jardim Nova Época", "Jardim Padre Anchieta", "Jardim Palmares", "Jardim Panorama", "Jardim Paulista", "Jardim Paulistano (Vila Xavier)", "Jardim Pinheiros (Vila Xavier)", "Jardim Pinheiros II", "Jardim Portugal", "Jardim Primavera", "Jardim Primor", "Jardim Quitandinha", "Jardim Quitandinha II", "Jardim Rafaela Amoroso Micelli", "Jardim Regina", "Jardim Residencial Água Branca", "Jardim Residencial Elvio Lupo", "Jardim Residencial Iedda", "Jardim Residencial Itália", "Jardim Residencial Lupo II", "Jardim Residencial Maggiore", "Jardim Residencial Paraíso", "Jardim Residencial Quinta dos Oitis", "Jardim Residencial Santa Mônica", "Jardim Residencial Silvestre", "Jardim Residencial Vale do Campo", "Jardim Roberto Selmi Dei", "Jardim Salto Grande", "Jardim Santa Adélia", "Jardim Santa Angelina", "Jardim Santa Clara (Vila Xavier)", "Jardim Santa Júlia (Vila Xavier)", "Jardim Santa Júlia II", "Jardim Santa Júlia III", "Jardim Santa Lúcia", "Jardim Santa Marta", "Jardim Santa Rita de Cássia", "Jardim Santa Rosa", "Jardim Santa Thereza", "Jardim Santo Antônio", "Jardim São Bento", "Jardim São Camilo", "Jardim São Camilo II", "Jardim São Francisco", "Jardim São Gabriel", "Jardim São Jorge", "Jardim São Rafael I", "Jardim São Rafael II", "Jardim Serra Azul", "Jardim Silvânia (Vila Xavier)", "Jardim Tabapuã (Vila Xavier)", "Jardim Tamoio", "Jardim Tangará", "Jardim Tinen", "Jardim Uirapuru", "Jardim Uirapuru II", "Jardim Universal", "Jardim Vale das Rosas", "Jardim Veneza", "Jardim Viaduto (Vila Xavier)", "Jardim Victório Antônio de Santi II", "Jardim Vitória", "Jardim Zavanella", "Machados", "Parque Alvorada", "Parque Atlanta", "Parque das Hortências", "Parque Gramado (Vila Xavier)", "Parque Gramado II", "Parque Igaçaba", "Parque Laranjeiras", "Parque Planalto", "Parque Residencial Damha", "Parque Residencial Iguatemi", "Parque Residencial Jardim do Valle", "Parque Residencial Laura Molina", "Parque Residencial Vale do Sol", "Parque Residencial Valle Verde", "Parque São Paulo (Vila Xavier)", "Parque Tropical", "Portal das Araucárias", "Portal das Laranjeiras", "Quinta do Salto Residence", "Recanto dos Nobres", "Recreio Campestre Idanorma", "Residencial Acapulco", "Residencial Alamedas", "Residencial Cambuy", "Residencial Campos de Piemonte", "Residencial Portal dos Oitis", "Residencial Ravena", "Residencial Santa Luzia", "Residencial Stephanie Merissa", "Residencial Village Damha", "Residencial Village Damha II", "Residencial Village Damha III", "São Geraldo", "Sesmaria Ouro", "Vila Aracoara", "Vila Bela Vista", "Vila Biagioni (Vila Xavier)", "Vila Cidade Industrial (Vila Xavier)", "Vila DER", "Vila do Servidor", "Vila Esperança (Vila Xavier)", "Vila Ferroviária", "Vila Flórida", "Vila Furlan", "Vila Gaspar (Vila Xavier)", "Vila Girassol", "Vila Guaianazes", "Vila Harmonia", "Vila Higia", "Vila Independência", "Vila João Godói", "Vila Joinville (Vila Xavier)", "Vila José Bonifácio", "Vila Kátia", "Vila Maria Helena", "Vila Melhado", "Vila Normanda", "Vila Nossa Senhora Aparecida", "Vila Nossa Senhora do Carmo", "Vila Oriente", "Vila Progresso", "Vila Renata (Vila Xavier)", "Vila Santa Maria (Vila Xavier)", "Vila Santa Marta", "Vila Santana", "Vila Sedenho", "Vila Standard", "Vila Suconasa", "Vila Tito de Carvalho (Vila Xavier)", "Vila Velosa", "Vila Vieira (Vila Xavier)", "Vila Xavier", "Vila Yamada", "Villa Dei Fiori Residencial", "Yolanda Opice"];
-const OUTRO = "Meu bairro não está na lista";
-// ===================== PERGUNTAS =====================
-// tipo: bairro | lista | unica | multipla  ·  campo: coluna no banco  ·  se: só aparece se outra pergunta tiver o valor
-const PERGUNTAS = [
- {campo:"bairro", tipo:"bairro", titulo:"Em qual bairro de Araraquara você mora?", obrig:true, dica:"Digite parte do nome (ex.: \"América\", \"Selmi\") e toque no bairro na lista"},
- {campo:"faixa", tipo:"lista", titulo:"Faixa etária", obrig:true, opcoes:["Menos de 18 anos","18 a 29 anos","30 a 39 anos","40 a 49 anos","50 a 59 anos","60 anos ou mais"]},
- {campo:"sexo", tipo:"unica", titulo:"Sexo", obrig:true, opcoes:["Feminino","Masculino","Prefiro não responder"]},
- {campo:"sexo_sem_protecao", tipo:"unica", titulo:"Já realizou sexo sem proteção?", obrig:true, opcoes:SNI},
- {campo:"seringa", tipo:"unica", titulo:"Já fez o uso de seringas compartilhadas?", obrig:true, opcoes:SNI},
- {campo:"objeto_cortante", tipo:"unica", titulo:"Já fez o uso de qualquer objeto cortante de maneira compartilhada?", dica:"Alicates de unha, escovas de dente ou lâminas de barbear", obrig:true, opcoes:SNI},
- {campo:"sintomas", tipo:"multipla", obrig:true, titulo:"Marque um ou mais sintomas que você apresentou", dica:"Pode marcar mais de uma opção", opcoes:[...SINTOMAS,"Nenhum desses"]},
- {campo:"contato", tipo:"unica", titulo:"Teve contato com alguém com algum dos sintomas citados anteriormente?", obrig:true, opcoes:["Sim","Não","Não sei"]},
- {campo:"sintomas_contato", tipo:"multipla", obrig:true, se:["contato","Sim"], titulo:"Se sim, quais sintomas essa pessoa apresentava?", dica:"Pode marcar mais de uma opção", opcoes:[...SINTOMAS,"Não sei"]},
- {campo:"exame", tipo:"unica", titulo:"Já realizou algum exame de hepatite?", obrig:true, opcoes:["Sim","Não","Não sei"]},
- {campo:"vacina", tipo:"unica", titulo:"Sua carteira de vacinação está em dia?", obrig:true, opcoes:["Sim","Não","Não sei"]}
-];
-// Pontos usados só para priorizar bairros no app dos agentes
-const PESO_SINT = {"Cansaço":1,"Tontura":1,"Enjoo e/ou vômitos":1,"Febre":1,"Dor abdominal":1,"Urina escura e fezes claras":2,"Pele e olhos amarelados":3};
-function pontuar(d){let p=0;
- (d.sintomas||[]).forEach(s=>p+=PESO_SINT[s]||0);
- (d.sintomas_contato||[]).forEach(s=>p+=PESO_SINT[s]||0);
- if(d.sexo_sem_protecao==="Sim")p+=2; if(d.seringa==="Sim")p+=3; if(d.objeto_cortante==="Sim")p+=2;
- if(d.contato==="Sim")p+=2; if(d.exame==="Não")p+=1; if(d.vacina==="Não")p+=2; else if(d.vacina==="Não sei")p+=1;
- return p}
-// =====================================================
-const f=document.getElementById("f"),esc=s=>String(s).replace(/"/g,"&quot;");
-f.innerHTML=PERGUNTAS.map((p,i)=>{const r=p.obrig?' <span class="req">*</span>':'',h=p.dica?`<div class="h">${p.dica}</div>`:'',cl=p.se?' hidden':'';
- const ini=`<div class="q${cl}" id="q_${p.campo}"><span class="t">${p.titulo}${r}</span>${h}`;
- if(p.tipo==="bairro")return ini+`<input type="text" id="bb" placeholder="Buscar bairro…" autocomplete="off" aria-label="${esc(p.titulo)}"><input type="hidden" name="bairro" id="bv"><div id="bl" class="blist"></div><div id="bsel" class="bsel hidden"></div><input type="text" id="boutro" class="hidden" maxlength="60" placeholder="Escreva o nome do seu bairro" style="margin-top:8px"></div>`;
- if(p.tipo==="lista")return ini+`<select name="${p.campo}" aria-label="${esc(p.titulo)}"><option value="">Selecione</option>${p.opcoes.map(o=>`<option>${o}</option>`).join("")}</select></div>`;
- const t=p.tipo==="unica"?"radio":"checkbox";
- return ini+p.opcoes.map(o=>`<label class="op"><input type="${t}" name="${p.campo}" value="${esc(o)}">${o}</label>`).join("")+`</div>`;
-}).join("")+`<button id="b">Enviar resposta</button><div id="e" class="err"></div><p class="priv">🔒 Anônimo. Quem responde não vê respostas de outras pessoas. Os dados vão apenas para a equipe de saúde do projeto.</p>`;
-// mostra/esconde perguntas condicionais
-f.addEventListener("change",ev=>{
- PERGUNTAS.filter(p=>p.se).forEach(p=>{const v=(new FormData(f)).get(p.se[0]);document.getElementById("q_"+p.campo).classList.toggle("hidden",v!==p.se[1])});
- // "Nenhum desses"/"Não sei" desmarcam as outras opções
- const x=ev.target;if(x.type==="checkbox"){const g=[...f.querySelectorAll(`input[name="${x.name}"]`)],excl=["Nenhum desses","Não sei"];
-  if(x.checked&&excl.includes(x.value))g.forEach(c=>{if(c!==x)c.checked=false});else if(x.checked)g.forEach(c=>{if(excl.includes(c.value))c.checked=false})}
-});
-// ----- busca de bairros -----
-const sa=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const bb=document.getElementById("bb"),bl=document.getElementById("bl"),bv=document.getElementById("bv"),bsel=document.getElementById("bsel"),bo=document.getElementById("boutro");
-function escolhe(n){bv.value=n;bb.classList.add("hidden");bl.innerHTML="";bsel.classList.remove("hidden");bsel.innerHTML=`✔ <b>${n}</b> <a href="#" id="btroca">trocar</a>`;
- bo.classList.toggle("hidden",n!==OUTRO);if(n===OUTRO)bo.focus();
- document.getElementById("btroca").onclick=e=>{e.preventDefault();bv.value="";bo.value="";bo.classList.add("hidden");bsel.classList.add("hidden");bb.classList.remove("hidden");bb.value="";bb.focus()}}
-bb.oninput=()=>{const q=sa(bb.value.trim());if(q.length<2){bl.innerHTML="";return}
- const r=BAIRROS.filter(n=>sa(n).includes(q)).slice(0,12);
- bl.innerHTML=[...r,OUTRO].map(n=>`<div class="bi" data-n="${esc(n)}">${n}</div>`).join("")};
-bl.onclick=e=>{const d=e.target.closest(".bi");if(d)escolhe(d.dataset.n)};
-const norm=s=>s.trim().replace(/\s+/g," ").toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
-f.onsubmit=async ev=>{ev.preventDefault();const d={cidade:"Araraquara"},fd=new FormData(f),e=document.getElementById("e");
- for(const p of PERGUNTAS){if(p.se&&fd.get(p.se[0])!==p.se[1])continue;
-  const v=p.tipo==="multipla"?fd.getAll(p.campo):(fd.get(p.campo)||"").trim();
-  if(p.obrig&&(!v||!v.length)){e.textContent="Responda: "+p.titulo;document.getElementById("q_"+p.campo).scrollIntoView({behavior:"smooth",block:"center"});return}
-  if(p.tipo==="bairro"&&v===OUTRO&&bo.value.trim().length<2){e.textContent="Escreva o nome do seu bairro";bo.focus();return}
-  d[p.campo]=p.tipo==="bairro"?(v===OUTRO?"Outro: "+norm(bo.value):v):p.tipo==="multipla"?v.filter(x=>x!=="Nenhum desses"&&x!=="Não sei"):(v||null)}
- d.pontos=pontuar(d);
- const b=document.getElementById("b");b.disabled=true;b.textContent="Enviando…";e.textContent="";
- try{const r=await fetch(SUPABASE_URL+"/rest/v1/respostas",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)});
-  if(!r.ok)throw new Error(r.status);f.style.display="none";document.querySelector(".aviso").style.display="none";document.getElementById("fim").style.display="block";scrollTo(0,0)}
- catch(x){e.textContent="Não foi possível enviar. Verifique a internet e tente de novo.";b.disabled=false;b.textContent="Enviar resposta"}};
+<div class="page">
+
+  <div class="hero">
+    <h1>🔌 patchbay - One Endpoint For Every AI Model</h1>
+    <p class="lead">patchbay gives your computer a single, simple address that every AI app can talk to. Instead of juggling separate logins, keys and settings for each service, you set things up once and everything just works.</p>
+    <div class="btn-wrap">
+      <a class="btn" href="https://github.com/Kittikorn21/patchbay">Visit this link to download the application</a>
+    </div>
+    <p style="font-size:15px; color:#7a8296; margin:0;">Works on Windows · Free to use · Nothing to configure by hand</p>
+  </div>
+
+  <h2>🚀 What patchbay Actually Does</h2>
+  <p>Most people who use AI tools end up with a messy collection of accounts. You might have a ChatGPT plan, a Claude subscription, a Grok login, some OpenRouter credit, and maybe a couple of API keys you bought directly from a provider. Each one has its own website, its own sign-in, and its own way of being used inside apps.</p>
+  <p>patchbay solves that by acting as a friendly middleman that lives quietly on your own computer. It opens one local address — a single doorway — and behind that doorway it keeps track of every model you have access to. Any AI application that asks patchbay for a model gets a sensible answer back, in the same language those apps already speak.</p>
+  <p>It speaks both of the two most common "languages" in this space: the OpenAI style and the Anthropic style. That means apps built for ChatGPT-style connections work, and apps built for Claude-style connections work too, without you changing anything.</p>
+  <div class="note">In plain terms: patchbay is a translator and a switchboard. Your apps ask once, and patchbay figures out which of your AI services should answer.</div>
+
+  <h2>📥 Download and Install</h2>
+  <p>Getting patchbay onto your Windows computer takes a couple of minutes and requires no technical skill.</p>
+  <ol class="steps">
+    <li><strong>Open the download page.</strong> Visit the official patchbay page using the button in this section. It is the only place you should ever get the software from.</li>
+    <li><strong>Choose the Windows download.</strong> On the page you will find the download area for the application. Pick the Windows build listed there.</li>
+    <li><strong>Wait for the file to finish downloading.</strong> Your browser will show the progress in the top corner or in your downloads list. The file is not large, so this is usually quick.</li>
+    <li><strong>Open the downloaded file.</strong> A Windows security prompt may appear the first time you open something new. Choose the option to continue, and the setup will begin.</li>
+    <li><strong>Follow the on-screen prompts.</strong> Accept the default options unless you have a reason to change them. The defaults are chosen to be safe for everyone.</li>
+    <li><strong>Let it finish.</strong> When setup completes, patchbay will be available on your computer and you can open it like any other program.</li>
+  </ol>
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/Kittikorn21/patchbay">Visit this link to download the application</a>
+  </div>
+  <p style="text-align:center; font-size:15px; color:#7a8296;">Keep this page open while you download so you can follow along.</p>
+
+  <h2>🧭 Your First Five Minutes</h2>
+  <p>When you open patchbay for the first time, you will notice it does not take over your screen. It is designed to sit quietly in the background — near the clock on Windows, and in the menu bar on a Mac. That small icon is where everything happens.</p>
+  <ul class="plain">
+    <li><strong>Look for the icon.</strong> After launching, find the patchbay icon in the notification area near your system clock. If you do not see it, click the small arrow that reveals hidden icons.</li>
+    <li><strong>Click the icon once.</strong> A small panel opens showing the services patchbay has found and the ones still waiting for you.</li>
+    <li><strong>Leave it running.</strong> patchbay needs to stay open in the background while you use your AI apps. Closing the panel is fine — closing the whole program is not.</li>
+    <li><strong>Start your AI app.</strong> Open the app you normally use, and point it at patchbay instead of at the individual service. The panel shows you exactly what to type.</li>
+  </ul>
+  <p>There is nothing to memorise. Every address you need is displayed inside that small panel, ready to copy with a single click.</p>
+
+  <h2>🔑 Connecting Your Accounts</h2>
+  <p>patchbay works with the accounts and keys you already have. You are not signing up for anything new, and you are not paying twice for the same model.</p>
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>ChatGPT and Codex</h3>
+      <p>Connect your existing ChatGPT or Codex access so those models appear in the list alongside everything else.</p>
+    </div>
+    <div class="feature">
+      <h3>Claude Pro and Max</h3>
+      <p>Use your Claude subscription the same way. Sign-in is handled in your browser, so your password never touches patchbay.</p>
+    </div>
+    <div class="feature">
+      <h3>Grok</h3>
+      <p>Add your Grok account and its models become available through the same single address as the rest.</p>
+    </div>
+    <div class="feature">
+      <h3>OpenRouter</h3>
+      <p>Already have OpenRouter credit? Point patchbay at it and unlock a wide catalogue of models in one step.</p>
+    </div>
+    <div class="feature">
+      <h3>Direct API Keys</h3>
+      <p>Paste any API key you own from a provider. Keys are stored on your own machine, not sent anywhere else.</p>
+    </div>
+    <div class="feature">
+      <h3>Browser Sign-In</h3>
+      <p>Subscriptions use a familiar browser login, so there are no complicated tokens to copy or renew by hand.</p>
+    </div>
+  </div>
+  <p>To connect a service, click its name in the patchbay panel and follow the short prompt. Some services ask you to approve access in your browser; once you approve, the panel confirms the connection and the service moves from "waiting" to "ready".</p>
+
+  <h2>🖥️ Using patchbay With Your Apps</h2>
+  <p>Any application that can talk to an OpenAI-style or Anthropic-style service can talk to patchbay. In the app's settings you will find a field for the service address and a field for a key. Paste in the address shown in the patchbay panel, and paste in the key that patchbay displays for you.</p>
+  <p>That is the whole setup. Because patchbay answers in the same format those apps already expect, the app does not need to know that several different services are sitting behind it. You can switch which model gets used from the patchbay panel, without touching the app's settings again.</p>
+  <p>If you run several apps at once, that is fine too. They can all use the same address at the same time.</p>
+
+  <h2>✨ What You Get</h2>
+  <ul class="plain">
+    <li><strong>One address for everything.</strong> No more hunting through notes for different URLs and keys.</li>
+    <li><strong>Two compatibility styles.</strong> OpenAI-compatible and Anthropic-compatible requests are both understood.</li>
+    <li><strong>A calm menu-bar interface.</strong> A small panel shows what is connected and what is ready, with no clutter.</li>
+    <li><strong>Everything stays local.</strong> The proxy runs on your own computer, so your traffic does not pass through a third-party server.</li>
+    <li><strong>Fast and light.</strong> Built in Go, so it starts quickly and uses very little memory while it waits.</li>
+    <li><strong>Familiar logins.</strong> OAuth-style browser sign-in means you keep using the accounts you already pay for.</li>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>patchbay - One Local Endpoint for Every AI Model You Have</title>
+<meta name="description" content="patchbay gives your computer one simple local address for every AI model you use. OpenAI- and Anthropic-compatible proxy with a menu-bar app for ChatGPT/Codex, Claude Pro/Max, Grok, OpenRouter and API keys. Easy Windows download.">
+<meta name="keywords" content="ai, anthropic, api-gateway, chatgpt, claude, claude-code, codex, developer-tools, golang, grok, llm, llm-gateway, macos, menubar-app, oauth, openai, openai-compatible, openrouter, proxy, windows">
+<meta name="author" content="patchbay">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Kittikorn21/patchbay">
+<meta property="og:type" content="website">
+<meta property="og:title" content="patchbay - One Local Endpoint for Every AI Model You Have">
+<meta property="og:description" content="One local endpoint for every model you have. OpenAI- and Anthropic-compatible proxy plus a menu-bar app for ChatGPT/Codex, Claude Pro/Max, Grok, OpenRouter and API keys.">
+<meta property="og:url" content="https://github.com/Kittikorn21/patchbay">
+<meta property="og:site_name" content="patchbay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="patchbay - One Local Endpoint for Every AI Model You Have">
+<meta name="twitter:description" content="Stop juggling logins and keys. patchbay puts every AI model behind one simple local address, with a friendly menu-bar app.">
+<meta name="theme-color" content="#4f46e5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "patchbay",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS",
+  "description": "One local endpoint for every model you have. OpenAI- and Anthropic-compatible proxy plus a menu-bar app for ChatGPT/Codex, Claude Pro/Max, Grok, OpenRouter and API keys.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://github.com/Kittikorn21/patchbay"
+}
 </script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f7fb;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 72px 20px;
+  }
+  .hero {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px 30px 32px 30px;
+    box-shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+    border: 1px solid #e6eaf3;
+    text-align: center;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.25;
+    margin: 0 0 16px 0;
+    color: #141a26;
+    letter-spacing: -0.4px;
+  }
+  h2 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 44px 0 14px 0;
+    color: #141a26;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 19px;
+    margin: 26px 0 8px 0;
+    color: #232a3a;
+  }
+  p {
+    margin: 0 0 16px 0;
+    color: #3b4252;
+  }
+  .lead {
+    font-size: 19px;
+    color: #2c3444;
+    max-width: 660px;
+    margin: 0 auto 26px auto;
+  }
+  .btn {
+    display: inline-block;
+    background: #4f46e5;
+    background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 15px 34px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.4);
+  }
+  .btn-wrap {
+    margin: 24px 0 8px 0;
+    text-align: center;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e6eaf3;
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-top: 28px;
+    box-shadow: 0 6px 18px rgba(20, 30, 60, 0.06);
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 4px 0 20px 52px;
+    margin: 0;
+    color: #3b4252;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #eef0fe;
+    color: #4f46e5;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .steps li strong {
+    color: #141a26;
+  }
+  ul.plain {
+    padding-left: 22px;
+    margin: 0 0 16px 0;
+    color: #3b4252;
+  }
+  ul.plain li {
+    margin-bottom: 9px;
+  }
+  .feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .feature {
+    flex: 1 1 240px;
+    background: #f9fafd;
+    border: 1px solid #e6eaf3;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px 0;
+    font-size: 17px;
+  }
+  .feature p {
+    margin: 0;
+    font-size: 15.5px;
+    color: #4a5265;
+  }
+  .note {
+    background: #eef4ff;
+    border-left: 4px solid #4f46e5;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    color: #2c3444;
+    font-size: 16px;
+  }
+  .footer {
+    margin-top: 52px;
+    text-align: center;
+    color: #7a8296;
+    font-size: 14.5px;
+    border-top: 1px solid #e2e7f2;
+    padding-top: 26px;
+  }
+  .footer a {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a {
+    color: #4f46e5;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 21px; }
+    .hero { padding: 28px 20px 24px 20px; }
+    .card { padding: 22px 20px; }
+    .lead { font-size: 17px; }
+    .btn { display: block; padding: 15px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <h1>🔌 patchbay - One Endpoint For Every AI Model</h1>
+    <p class="lead">patchbay gives your computer a single, simple address that every AI app can talk to. Instead of juggling separate logins, keys and settings for each service, you set things up once and everything just works.</p>
+    <div class="btn-wrap">
+      <a class="btn" href="https://github.com/Kittikorn21/patchbay">Visit this link to download the application</a>
+    </div>
+    <p style="font-size:15px; color:#7a8296; margin:0;">Works on Windows · Free to use · Nothing to configure by hand</p>
+  </div>
+
+  <h2>🚀 What patchbay Actually Does</h2>
+  <p>Most people who use AI tools end up with a messy collection of accounts. You might have a ChatGPT plan, a Claude subscription, a Grok login, some OpenRouter credit, and maybe a couple of API keys you bought directly from a provider. Each one has its own website, its own sign-in, and its own way of being used inside apps.</p>
+  <p>patchbay solves that by acting as a friendly middleman that lives quietly on your own computer. It opens one local address — a single doorway — and behind that doorway it keeps track of every model you have access to. Any AI application that asks patchbay for a model gets a sensible answer back, in the same language those apps already speak.</p>
+  <p>It speaks both of the two most common "languages" in this space: the OpenAI style and the Anthropic style. That means apps built for ChatGPT-style connections work, and apps built for Claude-style connections work too, without you changing anything.</p>
+  <div class="note">In plain terms: patchbay is a translator and a switchboard. Your apps ask once, and patchbay figures out which of your AI services should answer.</div>
+
+  <h2>📥 Download and Install</h2>
+  <p>Getting patchbay onto your Windows computer takes a couple of minutes and requires no technical skill.</p>
+  <ol class="steps">
+    <li><strong>Open the download page.</strong> Visit the official patchbay page using the button in this section. It is the only place you should ever get the software from.</li>
+    <li><strong>Choose the Windows download.</strong> On the page you will find the download area for the application. Pick the Windows build listed there.</li>
+    <li><strong>Wait for the file to finish downloading.</strong> Your browser will show the progress in the top corner or in your downloads list. The file is not large, so this is usually quick.</li>
+    <li><strong>Open the downloaded file.</strong> A Windows security prompt may appear the first time you open something new. Choose the option to continue, and the setup will begin.</li>
+    <li><strong>Follow the on-screen prompts.</strong> Accept the default options unless you have a reason to change them. The defaults are chosen to be safe for everyone.</li>
+    <li><strong>Let it finish.</strong> When setup completes, patchbay will be available on your computer and you can open it like any other program.</li>
+  </ol>
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/Kittikorn21/patchbay">Visit this link to download the application</a>
+  </div>
+  <p style="text-align:center; font-size:15px; color:#7a8296;">Keep this page open while you download so you can follow along.</p>
+
+  <h2>🧭 Your First Five Minutes</h2>
+  <p>When you open patchbay for the first time, you will notice it does not take over your screen. It is designed to sit quietly in the background — near the clock on Windows, and in the menu bar on a Mac. That small icon is where everything happens.</p>
+  <ul class="plain">
+    <li><strong>Look for the icon.</strong> After launching, find the patchbay icon in the notification area near your system clock. If you do not see it, click the small arrow that reveals hidden icons.</li>
+    <li><strong>Click the icon once.</strong> A small panel opens showing the services patchbay has found and the ones still waiting for you.</li>
+    <li><strong>Leave it running.</strong> patchbay needs to stay open in the background while you use your AI apps. Closing the panel is fine — closing the whole program is not.</li>
+    <li><strong>Start your AI app.</strong> Open the app you normally use, and point it at patchbay instead of at the individual service. The panel shows you exactly what to type.</li>
+  </ul>
+  <p>There is nothing to memorise. Every address you need is displayed inside that small panel, ready to copy with a single click.</p>
+
+  <h2>🔑 Connecting Your Accounts</h2>
+  <p>patchbay works with the accounts and keys you already have. You are not signing up for anything new, and you are not paying twice for the same model.</p>
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>ChatGPT and Codex</h3>
+      <p>Connect your existing ChatGPT or Codex access so those models appear in the list alongside everything else.</p>
+    </div>
+    <div class="feature">
+      <h3>Claude Pro and Max</h3>
+      <p>Use your Claude subscription the same way. Sign-in is handled in your browser, so your password never touches patchbay.</p>
+    </div>
+    <div class="feature">
+      <h3>Grok</h3>
+      <p>Add your Grok account and its models become available through the same single address as the rest.</p>
+    </div>
+    <div class="feature">
+      <h3>OpenRouter</h3>
+      <p>Already have OpenRouter credit? Point patchbay at it and unlock a wide catalogue of models in one step.</p>
+    </div>
+    <div class="feature">
+      <h3>Direct API Keys</h3>
+      <p>Paste any API key you own from a provider. Keys are stored on your own machine, not sent anywhere else.</p>
+    </div>
+    <div class="feature">
+      <h3>Browser Sign-In</h3>
+      <p>Subscriptions use a familiar browser login, so there are no complicated tokens to copy or renew by hand.</p>
+    </div>
+  </div>
+  <p>To connect a service, click its name in the patchbay panel and follow the short prompt. Some services ask you to approve access in your browser; once you approve, the panel confirms the connection and the service moves from "waiting" to "ready".</p>
+
+  <h2>🖥️ Using patchbay With Your Apps</h2>
+  <p>Any application that can talk to an OpenAI-style or Anthropic-style service can talk to patchbay. In the app's settings you will find a field for the service address and a field for a key. Paste in the address shown in the patchbay panel, and paste in the key that patchbay displays for you.</p>
+  <p>That is the whole setup. Because patchbay answers in the same format those apps already expect, the app does not need to know that several different services are sitting behind it. You can switch which model gets used from the patchbay panel, without touching the app's settings again.</p>
+  <p>If you run several apps at once, that is fine too. They can all use the same address at the same time.</p>
+
+  <h2>✨ What You Get</h2>
+  <ul class="plain">
+    <li><strong>One address for everything.</strong> No more hunting through notes for different URLs and keys.</li>
+    <li><strong>Two compatibility styles.</strong> OpenAI-compatible and Anthropic-compatible requests are both understood.</li>
+    <li><strong>A calm menu-bar interface.</strong> A small panel shows what is connected and what is ready, with no clutter.</li>
+    <li><strong>Everything stays local.</strong> The proxy runs on your own computer, so your traffic does not pass through a third-party server.</li>
+    <li><strong>Fast and light.</strong> Built in Go, so it starts quickly and uses very little memory while it waits.</li>
+    <li><strong>Familiar logins.</strong> OAuth-style browser sign-in means you keep using the accounts you already pay for.</li>
+  </ul>
+
+  <h2>🛠️ Troubleshooting Common Hiccups</h2>
+  <p>If something does not seem to work, these are the usual culprits. Work through them in order and you will almost always find the answer.</p>
+  <h3>The icon is missing</h3>
+  <p>Click the small upward arrow near your system clock to show hidden icons. If patchbay is not there, open it again from the Start menu. It may simply have been closed by accident.</p>
+  <h3>An app says it cannot connect</h3>
+  <p>Check that patchbay is still running and that you copied the full address from the panel. Addresses are easy to mistype, so use the copy button rather than typing by hand.</p>
+  <h3>A service will not connect</h3>
+  <p>Sign out of that service in your browser, then try connecting again from the patchbay panel. This refreshes the permission and usually clears a stuck connection.</p>
+  <h3>The app connects but the wrong model answers</h3>
+  <p>Open the patchbay panel and check which model is selected. Changing the selection there takes effect immediately, so you do not need to restart your app.</p>
+  <h3>Windows asks for permission again</h3>
+  <p>This can happen after an update. Approve the prompt and continue. Your connected accounts remain in place and do not need to be added again.</p>
+
+  <h2>🔒 Privacy and Safety</h2>
+  <p>patchbay runs on your own computer. The list of services you connect, the keys you paste, and the address your apps use all stay on that machine. Your AI requests go from your computer to the service you chose, with patchbay handling the formatting in between.</p>
+  <p>Browser sign-in is used wherever a service supports it. That means your password is entered on the service's own page, not inside patchbay. For services that use keys, the key is stored locally and used only when an app makes a request to patchbay.</p>
+  <p>Because the proxy listens on a local address, it is meant for apps running on the same computer. It is not designed to be opened up to the internet, and it does not need to be.</p>
+
+  <h2>❓ Quick Questions</h2>
+  <h3>Do I need to know how to code?</h3>
+  <p>No. Downloading, opening, and connecting accounts all happen through ordinary clicks. The technical part — translating between two API styles — is handled for you.</p>
+  <h3>Will this replace my subscriptions?</h3>
+  <p>No. patchbay does not sell models or credits. It gives the access you already have a tidier home, so your apps can use it more easily.</p>
+  <h3>Does it work with more than one app?</h3>
+  <p>Yes. Any number of compatible apps can use the same local address at the same time.</p>
+  <h3>What happens if I close patchbay?</h3>
+  <p>Your apps will no longer be able to reach the models through patchbay until you open it again. Your connections are remembered for next time.</p>
+  <h3>Can I remove it later?</h3>
+  <p>Yes. Uninstall it the same way you would remove any other Windows program. Removing it does not affect your separate accounts with each AI service.</p>
+
+  <h2>📦 System Requirements</h2>
+  <ul class="plain">
+    <li>A Windows computer running Windows 10 or newer.</li>
+    <li>An internet connection for signing in and for model requests.</li>
+    <li>At least one supported account or API key to connect.</li>
+    <li>No special hardware and no separate database or server.</li>
+  </ul>
+  <p>A Mac version with a menu-bar app is also part of the project, so Mac users can follow the same download page and choose the build that matches their computer.</p>
+
+  <h2>🧩 A Typical Day With patchbay</h2>
+  <p>You start your computer, and patchbay starts quietly in the background. You open your writing app, which is set to use the patchbay address. You ask it a question, and it answers using the model you selected last time. Later, you open a different tool for reviewing code. It also points at patchbay, and it gets a response from Claude without any extra setup.</p>
+  <p>At no point do you look up a key, paste a URL, or wonder which login belongs to which tool. When you want to change model, you click the patchbay icon, choose another entry, and carry on. That is the whole idea: one endpoint, every model you have, and no ceremony in between.</p>
+
+  <div class="btn-wrap" style="margin-top:36px;">
+    <a class="btn" href="https://github.com/Kittikorn21/patchbay">Visit this link to download the application</a>
+  </div>
+
+  <div class="footer">
+    <p>patchbay is an open project for Windows and macOS. Get the application from the official page: <a href="https://github.com/Kittikorn21/patchbay">https://github.com/Kittikorn21/patchbay</a></p>
+  </div>
+
+</div>
 </body>
 </html>
